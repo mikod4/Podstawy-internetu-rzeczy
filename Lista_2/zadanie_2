@@ -1,0 +1,48 @@
+#define LED_RED 6
+#define LED_GREEN 5
+#define LED_BLUE 3
+
+#define RED_BUTTON 2
+#define GREEN_BUTTON 4
+
+int brightness = 0;
+
+void initRGB()
+{
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  pinMode(LED_RED, OUTPUT);
+  digitalWrite(LED_RED, LOW);
+
+  pinMode(LED_GREEN, OUTPUT);
+  digitalWrite(LED_GREEN, LOW);
+  
+  pinMode(LED_BLUE, OUTPUT);
+  digitalWrite(LED_BLUE, LOW);
+}
+
+void initButtons()
+{
+  pinMode(RED_BUTTON, INPUT_PULLUP);
+  pinMode(GREEN_BUTTON, INPUT_PULLUP);
+}
+
+void setup()
+{
+  initRGB();
+  initButtons();
+  analogWrite(LED_GREEN, brightness);
+}
+
+void loop()
+{
+  if (digitalRead(GREEN_BUTTON) == LOW && brightness < 255)
+    brightness++;
+  
+  if (digitalRead(RED_BUTTON) == LOW && brightness > 0)
+    brightness--;
+
+  analogWrite(LED_GREEN, brightness);
+  delay(20);
+}

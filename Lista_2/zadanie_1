@@ -1,0 +1,72 @@
+#define LED_RED 6
+#define LED_GREEN 5
+#define LED_BLUE 3
+
+#define RED_BUTTON 2
+#define GREEN_BUTTON 4
+
+int leds[] = {LED_RED, LED_GREEN, LED_BLUE};
+int currentLed = 0;
+bool ledsOn = false;
+
+int lastRedButtonState = HIGH;
+int lastGreenButtonState = HIGH;
+
+void initRGB()
+{
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  pinMode(LED_RED, OUTPUT);
+  digitalWrite(LED_RED, LOW);
+
+  pinMode(LED_GREEN, OUTPUT);
+  digitalWrite(LED_GREEN, LOW);
+
+  pinMode(LED_BLUE, OUTPUT);
+  digitalWrite(LED_BLUE, LOW);
+}
+
+void initButtons()
+{
+  pinMode(RED_BUTTON, INPUT_PULLUP);
+  pinMode(GREEN_BUTTON, INPUT_PULLUP);
+}
+
+void setup()
+{
+  initRGB();
+  initButtons();
+}
+
+void loop()
+{
+  int redButtonState = digitalRead(RED_BUTTON);
+  int greenButtonState = digitalRead(GREEN_BUTTON);
+
+  if (redButtonState != lastRedButtonState) //nie zmieniamy stanu przytrzymując, reagujemy tylko na zmianę stanu HIGH -> LOW
+  {
+    if (redButtonState == LOW)
+    {
+      ledsOn = !ledsOn;
+          
+      if (ledsOn)
+        digitalWrite(leds[currentLed], HIGH);
+      else
+        digitalWrite(leds[currentLed], LOW);
+    }
+  }
+  	
+  if (greenButtonState != lastGreenButtonState)
+  {
+    if (greenButtonState == LOW && ledsOn)
+    {
+      digitalWrite(leds[currentLed], LOW);
+      currentLed = (currentLed + 1) % 3;
+      digitalWrite(leds[currentLed], HIGH);
+    }
+  }
+
+  lastRedButtonState = redButtonState;
+  lastGreenButtonState = greenButtonState;
+}

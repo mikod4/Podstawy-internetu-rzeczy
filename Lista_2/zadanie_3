@@ -1,0 +1,73 @@
+#define LED_RED 6
+#define LED_GREEN 5
+#define LED_BLUE 3
+
+#define RED_BUTTON 2
+#define GREEN_BUTTON 4
+
+bool running = false;
+bool last_red_button_state = false;
+unsigned int rgb_brightness[3] = {255, 0, 0};
+unsigned int index = 0;
+
+void initRGB()
+{
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  pinMode(LED_RED, OUTPUT);
+
+  pinMode(LED_GREEN, OUTPUT);
+  
+  pinMode(LED_BLUE, OUTPUT);
+}
+
+void initButtons()
+{
+  pinMode(RED_BUTTON, INPUT_PULLUP);
+  pinMode(GREEN_BUTTON, INPUT_PULLUP);
+}
+
+void updateBrightness()
+{
+  analogWrite(LED_RED, rgb_brightness[0]);
+
+  analogWrite(LED_GREEN, rgb_brightness[1]);
+  
+  analogWrite(LED_BLUE, rgb_brightness[2]);
+}
+
+void shiftColor()
+{
+  if (rgb_brightness[index] == 0)
+    index = (index + 1) % 3;
+  
+  rgb_brightness[index]--;
+  rgb_brightness[(index + 1) % 3]++; 
+}
+
+void setup()
+{
+  initRGB();
+  initButtons();
+}
+
+void loop()
+{
+  bool current_red_button_state = digitalRead(RED_BUTTON);
+  
+  if (last_red_button_state == HIGH && current_red_button_state == LOW)
+  {
+    running = !running;
+  }
+  
+  last_red_button_state = current_red_button_state;
+  
+  if (running)
+  {
+    shiftColor();
+    updateBrightness();
+  }
+  
+  delay(20);
+}

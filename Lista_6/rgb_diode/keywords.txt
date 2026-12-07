@@ -1,0 +1,34 @@
+#######################################
+# Syntax Coloring Map For RgbDiode
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+RgbDiode	KEYWORD1
+RgbColor	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+init	KEYWORD2
+setRgb	KEYWORD2
+setColor	KEYWORD2
+setBrightness	KEYWORD2
+off	KEYWORD2
+getRed	KEYWORD2
+getGreen	KEYWORD2
+getBlue	KEYWORD2
+getBrightness	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+BLACK	LITERAL1
+RED	LITERAL1
+GREEN	LITERAL1
+BLUE	LITERAL1
+YELLOW	LITERAL1
+CYAN	LITERAL1
+MAGENTA	LITERAL1
+WHITE	LITERAL1

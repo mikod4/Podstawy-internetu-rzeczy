@@ -1,0 +1,21 @@
+{
+  "name": "RgbDiode",
+  "keywords": "led, rgb, diode, color",
+  "description": "Arduino library for controlling an RGB diode (IoT Laboratory)",
+  "repository":
+  {
+    "type": "git",
+    "url": "https://example.com/RgbDiode.git"
+  },
+  "authors":
+  [
+    {
+      "name": "mikod4",
+      "maintainer": true
+    }
+  ],
+  "version": "1.0.0",
+  "homepage": "https://example.com/RgbDiode",
+  "frameworks": "arduino",
+  "platforms": "*"
+}

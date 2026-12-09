@@ -76,12 +76,7 @@ byte RgbDiode::getBrightness() const { return brightness_; }
 
 void RgbDiode::apply()
 {
-    writePin(redPin_, (unsigned int)red_ * brightness_ / 255);
-    writePin(greenPin_, (unsigned int)green_ * brightness_ / 255);
-    writePin(bluePin_, (unsigned int)blue_ * brightness_ / 255);
-}
-
-void RgbDiode::writePin(byte pin, byte value)
-{
-    analogWrite(pin, value);
+    analogWrite(redPin_, (unsigned int)red_ * brightness_ / 255);
+    analogWrite(greenPin_, (unsigned int)green_ * brightness_ / 255);
+    analogWrite(bluePin_, (unsigned int)blue_ * brightness_ / 255);
 }
